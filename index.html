@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"> <!-- اضافه کردن جهت راست‌چین برای زبان فارسی -->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pirastech.com</title>
+    <link rel="stylesheet" href="Shopping_App .css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .search-container {
+            display: flex;
+            justify-content: center;
+            padding: 15px;
+            background: #f4f4f4;
+        }
+
+        .search-container input {
+            width: 60%;
+            padding: 10px;
+            border-radius: 20px;
+            border: 1px solid #ccc;
+            outline: none;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- menu -->
+    <nav>
+        <img src="Images/logo_pirastech_transparent.png" alt="">
+        <ul>
+            <li><a href="Products .html">محصولات</a></li>
+            <li>شماره فروشنده</li>
+            <li><a href="#Place">مکان تحویل</a></li>
+            <li><a href="#place">نظرات</a></li>
+            <!-- اضافه شدن ID برای نمایش محصولات سبد خرید -->
+            <li id="cart-nav">سبد خرید <i class="fa fa-shopping-cart"></i> <span id="cart-count">(۰)</span></li>
+        </ul>
+    </nav>
+<!-- نوار جستجو -->
+    <div class="search-container">
+        <input type="text" id="searchInput" onkeyup="searchProduct()" placeholder="جستجو در محصولات...">
+    </div>
+    
+    <div class="stories">
+        <div class="story">
+            <img class="story_image" src="Images/Spy School 13.jpg" alt="">
+            <p>خرید کتاب </p>
+        </div>
+    </div <!-- banner -->
+    <div class="banner">
+        <img src="Images/Pirastech.png" alt="بنر اصلی">
+    </div <!-- products -->
+    <div id="product-section" class="product-list-container">
+        <div class="product-row">
+            <div class="image-container">
+                <img src="Images/External Hard.webp" alt="هارد اکسترنال">
+            </div>
+            <div class="details-container">
+                <h1>هارد اکسترنال (Western Digital) (1T) </h1>
+                <h2>8,500,000 تومان</h2>
+                <div class="new-buttons">
+                    <a href="https://ble.ir/join/Pirastech"><button>خرید</button></a>
+                    <!-- دکمه جدید افسون به سبد خرید -->
+                    <button class="btn-afsoon" onclick="addToCart('هارد اکسترنال', '8,500,000')">افزودن به سبد
+                        خرید</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-row">
+            <div class="image-container">
+                <img src="Images/Modem.webp" alt="مودم">
+            </div>
+            <div class="details-container">
+                <h1>مودم (5G-TDLTE) (ZLT X28)</h1>
+                <h2>10,300,000 تومان</h2>
+                <div class="new-buttons">
+                    <button onclick="window.location.href='https://ble.ir/Pirastech'">خرید</button>
+                    <!-- دکمه جدید افسون به سبد خرید -->
+                    <button class="btn-afsoon" onclick="addToCart('مودم 5G', '10,300,000')">افزودن به سبد خرید</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="comments" id="place">
+        <div class="comment">
+            <h2>علیرضا پیرهادی</h2>
+            <p>من از محصولات سایت راضی هستم</p>
+        </div>
+        <div class="comment">
+            <h2>حیدر آریا نسب</h2>
+            <p>عالی</p>
+        </div>
+    </div>
+
+    <!-- فوتر جدید با استایل طوسی جذاب -->
+    <footer id="Place" class="modern-footer">
+        <div class="footer-container">
+            <div class="icons">
+                <i class="fab fa-instagram"></i>
+                <i class="fab fa-whatsapp"></i>
+            </div>
+            <div class="footer-links">
+                <a href="https://ble.ir/AlirezaPirasteh123">
+                    <p>شماره تلفن اول: ۰۹۱۲۴۳۵۳۵۷۰</p>
+                </a>
+                <p>شماره تلفن دوم: ۰۹۳۸۶۸۱۷۷۶۵</p>
+            </div>
+            <div class="footer-address">
+                <p>تحویل کالا: اتوبان صیاد شیرازی شمالی٫ بعد از پل صدر٫ خیابان گلزار٫ کوچه شب بو «فتح آبادی»٫ پلاک ۱۲
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- اضافه کردن اسکریپت در انتهای بدنه -->
+    <script>
+        let cartCount = 0;
+        function addToCart(name, price) {
+            cartCount++;
+            document.getElementById('cart-count').innerText = `(${cartCount})`;
+            alert(name + " به سبد خرید اضافه شد!");
+        }
+    </script>
+</body>
+
+</html>
